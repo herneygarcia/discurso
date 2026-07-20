@@ -1,14 +1,905 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting...</title>
-    <script>
-        window.location.href = 'posters_silencio.html';
-    </script>
+    <title>El Silencio como Análisis | Propuesta de Ensayo</title>
+    <style>
+        :root {
+            --color-voice: #1a5f7a;
+            --color-silence: #6b7280;
+            --color-silence-dark: #4b5563;
+            --color-bg-light: #fafaf8;
+            --color-bg-dark: #0f0f0f;
+            --color-text-light: #1f2937;
+            --color-text-dark: #e5e7eb;
+            --color-line: #e5e7eb;
+            --color-accent: #a85573;
+            --font-serif: Georgia, 'Times New Roman', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 4rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-bg: var(--color-bg-dark);
+                --color-text: var(--color-text-dark);
+                --color-line: #374151;
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --color-bg: var(--color-bg-light);
+                --color-text: var(--color-text-light);
+                --color-line: #e5e7eb;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --color-bg: var(--color-bg-dark);
+            --color-text: var(--color-text-dark);
+            --color-line: #374151;
+        }
+
+        :root[data-theme="light"] {
+            --color-bg: var(--color-bg-light);
+            --color-text: var(--color-text-light);
+            --color-line: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        body {
+            padding: var(--spacing-sm);
+        }
+
+        .poster-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .poster {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            min-height: auto;
+            margin-bottom: var(--spacing-xs);
+            padding: var(--spacing-md);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--color-line);
+            break-after: page;
+        }
+
+        @media print {
+            .poster {
+                border: none;
+                margin-bottom: 0;
+                page-break-after: always;
+                background-color: white;
+                color: black;
+            }
+
+            .controls {
+                display: none;
+            }
+        }
+
+        .poster-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--color-voice);
+            letter-spacing: -0.05em;
+            line-height: 1;
+            margin-bottom: var(--spacing-sm);
+            opacity: 0.15;
+        }
+
+        .poster-header {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .poster-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--color-voice);
+            text-wrap: balance;
+            margin-bottom: 0.25rem;
+        }
+
+        .poster-subtitle {
+            font-size: 1rem;
+            color: var(--color-silence);
+            font-style: italic;
+            letter-spacing: 0.05em;
+        }
+
+        .poster-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .redacted {
+            display: inline-block;
+            background-color: var(--color-silence);
+            height: 1.2em;
+            width: 3em;
+            margin: 0 0.25em;
+            vertical-align: middle;
+        }
+
+        .section-block {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-voice);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-content {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--color-text);
+        }
+
+        .content-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content-list li {
+            padding-left: var(--spacing-md);
+            margin-bottom: 0.3rem;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .content-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.5em;
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: var(--color-voice);
+            border-radius: 50%;
+        }
+
+        .duo-blocks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .duo-item {
+            padding: 0.75rem;
+            border: 2px solid var(--color-line);
+            background-color: rgba(26, 95, 122, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .duo-item {
+                background-color: rgba(26, 95, 122, 0.1);
+            }
+        }
+
+        .duo-item.silent {
+            background-color: rgba(107, 114, 128, 0.1);
+            border-color: var(--color-silence);
+        }
+
+        .duo-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-voice);
+        }
+
+        .duo-item.silent .duo-label {
+            color: var(--color-silence);
+        }
+
+        .duo-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-voice);
+        }
+
+        .duo-item.silent .duo-value {
+            color: var(--color-silence);
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .layers {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .layer {
+            padding: 0.75rem;
+            border-left: 4px solid var(--color-voice);
+            background-color: rgba(26, 95, 122, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .layer {
+                background-color: rgba(26, 95, 122, 0.1);
+            }
+        }
+
+        .layer-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-voice);
+            margin-bottom: 0.3rem;
+        }
+
+        .layer-content {
+            font-size: 0.9rem;
+            line-height: 1.35;
+            color: var(--color-text);
+        }
+
+        .lenses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .lens {
+            padding: 0.75rem;
+            border: 2px solid var(--color-line);
+            text-align: center;
+        }
+
+        .lens-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .lens-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-voice);
+            margin-bottom: 0.3rem;
+        }
+
+        .lens-desc {
+            font-size: 0.8rem;
+            line-height: 1.3;
+            color: var(--color-text);
+        }
+
+        .corpus-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .corpus-column {
+            padding: 0.75rem;
+            background-color: rgba(26, 95, 122, 0.05);
+            border: 1px solid var(--color-line);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .corpus-column {
+                background-color: rgba(26, 95, 122, 0.1);
+            }
+        }
+
+        .corpus-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-voice);
+            margin-bottom: 0.5rem;
+        }
+
+        .corpus-items {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: var(--color-text);
+        }
+
+        .corpus-items li {
+            margin-bottom: 0.25rem;
+        }
+
+        .pyramid {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .pyramid-level {
+            margin-bottom: 0.75rem;
+        }
+
+        .level-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-voice);
+            margin-bottom: 0.3rem;
+        }
+
+        .level-items {
+            font-size: 0.9rem;
+            line-height: 1.35;
+            padding-left: var(--spacing-md);
+            color: var(--color-text);
+        }
+
+        .level-items li {
+            margin-bottom: 0.25rem;
+        }
+
+        .poster-footer {
+            margin-top: var(--spacing-sm);
+            padding-top: var(--spacing-xs);
+            border-top: 1px solid var(--color-line);
+            font-size: 0.7rem;
+            color: var(--color-silence);
+            font-style: italic;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background-color: rgba(26, 95, 122, 0.05);
+            border: 1px solid var(--color-line);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .controls {
+                background-color: rgba(26, 95, 122, 0.1);
+            }
+        }
+
+        .controls-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--color-voice);
+        }
+
+
+        @media (max-width: 768px) {
+
+            .duo-blocks,
+            .lenses-grid,
+            .corpus-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .poster-title {
+                font-size: 1.75rem;
+            }
+
+            .poster {
+                aspect-ratio: auto;
+                min-height: auto;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .poster {
+                min-height: auto;
+                page-break-inside: avoid;
+                padding: 2.5cm;
+                margin-bottom: 0;
+            }
+        }
+
+        .references {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            min-height: auto;
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--color-line);
+            page-break-after: avoid;
+        }
+
+        .references-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-voice);
+            text-wrap: balance;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .references-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .references-list li {
+            margin-bottom: 0;
+            padding-left: var(--spacing-md);
+            position: relative;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--color-text);
+        }
+
+        .references-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6em;
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: var(--color-voice);
+            border-radius: 50%;
+        }
+
+        @media print {
+            .references {
+                min-height: auto;
+                page-break-after: auto;
+            }
+        }
+
+        .footer {
+            background: #2c4a7d;
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+            border-radius: 8px;
+            justify-content: space-between;
+        }
+
+        .footer-content {
+            flex: 1;
+        }
+
+        .footer-content h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.02em;
+            color: white;
+        }
+
+        .footer-content p {
+            font-size: 0.8rem;
+            opacity: 0.95;
+            letter-spacing: 0.01em;
+            color: white;
+        }
+
+        .footer-logos {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-shrink: 0;
+            padding-right: var(--spacing-sm);
+            align-items: center;
+        }
+
+        .footer-logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        @media print {
+            .footer {
+                display: none;
+            }
+        }
+
+        .header {
+            background: #2c4a7d;
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            border-radius: 8px;
+            justify-content: space-between;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header-content h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: white;
+            margin: 0;
+        }
+
+        .header-logos {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-shrink: 0;
+            padding-right: var(--spacing-sm);
+            align-items: center;
+        }
+
+        .header-logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        @media print {
+            .header {
+                display: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <p>Redirecting to presentation...</p>
+    <div class="poster-container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-content">
+                <h1>Propuesta de ensayo final - análisis del discurso</h1>
+            </div>
+            <div class="header-logos">
+                <img src="herney.jpg" alt="Herney Logo" class="header-logo-img">
+                <img src="herney_web.png" alt="Web Logo" class="header-logo-img">
+            </div>
+        </div>
+
+        <!-- POSTER 01: El silencio que mata -->
+        <div class="poster" id="poster-1">
+            <div class="poster-number">01</div>
+            <div class="poster-header">
+                <h1 class="poster-title">Tema y Relevancia</h1>
+            </div>
+            <div class="poster-content">
+                <div>
+                    <div class="section-block">
+                        <div class="section-label">El Silencio como Forma de Poder</div>
+                        <p class="section-content">
+                            La omisión del cáncer de pene en el discurso médico,
+                            mediático y de salud pública. Un análisis crítico de la construcción discursiva de la
+                            desigualdad oncológica genitourinaria.
+                        </p>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="section-label">Dos Realidades</div>
+                        <div class="duo-blocks">
+                            <div class="duo-item">
+                                <div class="duo-label">Cáncer de próstata</div>
+                                <div class="duo-value">Movember ✓</div>
+                                <p style="font-size: 0.875rem; margin-top: 0.5rem; line-height: 1.4;">Campañas masivas,
+                                    investigación robusta, representación mediática constante.</p>
+                            </div>
+                            <div class="duo-item silent">
+                                <div class="duo-label">Cáncer de pene</div>
+                                <div class="duo-value"><span class="redacted"></span> ✗</div>
+                                <p style="font-size: 0.875rem; margin-top: 0.5rem; line-height: 1.4;">Ausencia de
+                                    campañas, escasa investigación, mención anecdótica en medios.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="section-label">Capas de Estigma</div>
+                        <ul class="content-list">
+                            <li><strong>Abominación del cuerpo:</strong> lesión visible en órgano genital</li>
+                            <li><strong>Mancha de carácter:</strong> asociación con promiscuidad e higiene</li>
+                            <li><strong>Estigma:</strong> mayor incidencia en poblaciones de bajos recursos</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block"
+                        style="border-top: 1px solid var(--color-line); padding-top: 0.75rem; margin-top: 0.75rem;">
+                        <div class="section-label">Relevancia Clínica</div>
+                        <p class="section-content"
+                            style="font-size: 0.9rem; font-style: italic; color: var(--color-accent);">
+                            En la práctica clínica se ve cómo este silencio se traduce en diagnósticos tardíos, y en una
+                            enfermedad avanzada. Además, en la ausencia de políticas públicas.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- POSTER 02: Tres silencios -->
+        <div class="poster" id="poster-2">
+            <div class="poster-number">02</div>
+            <div class="poster-header">
+                <h1 class="poster-title">Aspectos Específicos del Análisis</h1>
+            </div>
+            <div class="poster-content">
+                <div>
+                    <p class="section-content" style="margin-bottom: var(--spacing-lg);">
+                        El silencio en tres niveles interconectados. Cada uno reproduce el siguiente, creando
+                        una cadena de omisión:
+                    </p>
+
+                    <div class="layers">
+                        <div class="layer">
+                            <div class="layer-label">1. Silencio en los Medios</div>
+                            <div class="layer-content">
+                                ¿Cómo se selecciona qué cánceres genitourinarios merecen atención pública? ¿Qué
+                                mecanismos hacen visible el cáncer de próstata e invisible el del pene?
+                            </div>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-label">2. Silencio en el Discurso Médico</div>
+                            <div class="layer-content">
+                                ¿Cómo las guías clínicas y congresos oncológicos jerarquizan el conocimiento? ¿Se trata
+                                al cáncer de pene como rareza en lugar de problema de salud pública?
+                            </div>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-label">3. Silencio en la Experiencia del Paciente</div>
+                            <div class="layer-content">
+                                ¿Cómo la ausencia de un marco discursivo público afecta la capacidad del paciente para
+                                nombrar síntomas, buscar ayuda y construir una narrativa de enfermedad?
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="section-content"
+                        style="margin-top: var(--spacing-md); font-size: 0.95rem; color: var(--color-silence);">
+                        Si los médicos no hablan → los periodistas no tienen fuentes → los pacientes no tienen voz.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- POSTER 03: Cuatro lentes -->
+        <div class="poster" id="poster-3">
+            <div class="poster-number">03</div>
+            <div class="poster-header">
+                <h1 class="poster-title">Enfoque Teórico y Justificación</h1>
+            </div>
+            <div class="poster-content">
+                <div>
+                    <p class="section-content" style="margin-bottom: var(--spacing-lg);">
+                        Un enfoque multidisciplinario integrado que articula discurso, poder y estigma:
+                    </p>
+
+                    <div class="lenses-grid">
+                        <div class="lens">
+                            <div class="lens-icon">🔍</div>
+                            <div class="lens-title">Análisis Crítico del Discurso</div>
+                            <div class="lens-desc">Van Dijk. Macroestructuras, ideología, modelos mentales. ¿Qué temas
+                                nunca se mencionan?</div>
+                        </div>
+                        <div class="lens">
+                            <div class="lens-icon">🖼️</div>
+                            <div class="lens-title">Framing</div>
+                            <div class="lens-desc">Entman. Cómo se seleccionan ciertos aspectos de la
+                                realidad oncológica.</div>
+                        </div>
+                        <div class="lens">
+                            <div class="lens-icon">🏷️</div>
+                            <div class="lens-title">Sociología del Estigma</div>
+                            <div class="lens-desc">Goffman, Link &amp; Phelan. Cómo la marca visible se convierte en
+                                discriminación sistémica.</div>
+                        </div>
+                        <div class="lens">
+                            <div class="lens-icon">🤐</div>
+                            <div class="lens-title">Retórica Clásica</div>
+                            <div class="lens-desc">El silencio como figura retórica: apofasis, elipsis, reticencia. Cómo
+                                se dice sin decir.</div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="section-label">¿Por qué es adecuado?</div>
+                        <ul class="content-list">
+                            <li><strong>Explicativo:</strong> no solo describe. Explica por qué existe el silencio
+                                y quién se beneficia.</li>
+                            <li><strong>Multidisciplinario:</strong> integra lingüística, psicología cognitiva,
+                                sociología, antropología.</li>
+                            <li><strong>Micro-macro:</strong> articula actos discursivos individuales con estructuras de
+                                poder sistémicas.</li>
+                            <li><strong>Escritor comprometido:</strong> visibiliza una injusticia real en salud.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- POSTER 04: El corpus del silencio -->
+        <div class="poster" id="poster-4">
+            <div class="poster-number">04</div>
+            <div class="poster-header">
+                <h1 class="poster-title">Materiales a usar</h1>
+            </div>
+            <div class="poster-content">
+                <div>
+                    <p class="section-content" style="margin-bottom: var(--spacing-lg);">
+                        Un corpus multimodal, multimedial y comparativo en tres ejes, capturando los tres niveles del
+                        análisis de Van
+                        Dijk:
+                    </p>
+
+                    <div class="corpus-columns">
+                        <div class="corpus-column">
+                            <div class="corpus-title">Discurso Mediático</div>
+                            <ul class="corpus-items">
+                                <li>Titulares de diarios digitales </li>
+                                <li>Cobertura televisiva</li>
+                                <li>Redes sociales </li>
+                            </ul>
+                        </div>
+                        <div class="corpus-column">
+                            <div class="corpus-title">Discurso Médico-Institucional</div>
+                            <ul class="corpus-items">
+                                <li>Guías clínicas (AUA, EAU, NCCN)</li>
+                                <li>Resúmenes de congresos (ASCO, ESMO, AUA, EAU, SUO)</li>
+                                <li>Portales de salud pública</li>
+                            </ul>
+                        </div>
+                        <div class="corpus-column">
+                            <div class="corpus-title">Discurso de Pacientes</div>
+                            <ul class="corpus-items">
+                                <li>Foros de pacientes</li>
+                                <li>Blogs y testimonios</li>
+                                <li>Campañas de ONG (o su ausencia)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="section-label">¿Por qué estos materiales?</div>
+                        <ul class="content-list">
+                            <li><strong>El contraste :</strong> cáncer de pene analizado en contraste con
+                                próstata, revelando mecanismos de selección.</li>
+                            <li><strong>Multimodalidad:</strong> texto, imagen, formato, tono, visualización del órgano
+                                afectado o su ausencia.</li>
+                            <li><strong>Accesibles y replicables:</strong> materiales públicos, análisis transparente.
+                            </li>
+                            <li><strong>Discurso público, no especializado:</strong> el silencio selectivo.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- POSTER 05: Qué mirar en el silencio -->
+        <div class="poster" id="poster-5">
+            <div class="poster-number">05</div>
+            <div class="poster-header">
+                <h1 class="poster-title">Elementos a Observar</h1>
+            </div>
+            <div class="poster-content">
+                <div>
+                    <p class="section-content" style="margin-bottom: var(--spacing-lg);">
+                        Tres niveles de análisis —discurso, cognición, sociedad— que capturan cómo el silencio funciona:
+                    </p>
+
+                    <div class="pyramid">
+                        <div class="pyramid-level">
+                            <div class="level-label">🔤 Nivel del Discurso (Micro)</div>
+                            <ul class="level-items">
+                                <li><strong>Léxico:</strong> ¿pene o "área genital"? ¿Rareza o "problema de salud
+                                    pública"?</li>
+                                <li><strong>Sintaxis:</strong> voz pasiva vs. activa. ¿Quién es el agente?</li>
+                                <li><strong>Retórica:</strong> eufemismos, elipsis, figuras del silencio.</li>
+                                <li><strong>Multimodalidad:</strong> ¿hay imágenes? ¿Se muestra el órgano o se abstrae?
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="pyramid-level">
+                            <div class="level-label">🧠 Nivel de la Cognición (Interfaz)</div>
+                            <ul class="level-items">
+                                <li><strong>Modelos mentales:</strong> ¿qué saben productor/audiencia antes de hablar?
+                                </li>
+                                <li><strong>Representaciones sociales:</strong> ¿qué estereotipos se activan?</li>
+                                <li><strong>Control de la mente:</strong> ¿cómo el silencio impide pensar en el cáncer
+                                    de pene como riesgo?</li>
+                            </ul>
+                        </div>
+                        <div class="pyramid-level">
+                            <div class="level-label">🏛️ Nivel de la Sociedad (Macro)</div>
+                            <ul class="level-items">
+                                <li><strong>Instituciones:</strong> ¿quién financia? ¿Qué guías priorizan?</li>
+                                <li><strong>Grupos sociales:</strong> ¿afectados por clase, etnia, geografía?</li>
+                                <li><strong>Exclusión sistémica:</strong> falta de tamizaje, prevención, tratamiento.
+                                </li>
+                                <li><strong>Resistencia:</strong> ¿voces disidentes? ¿Activismo? ¿Contranarrativas?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- REFERENCIAS -->
+        <section class="references">
+            <h2 class="references-title">Referencias</h2>
+            <ul class="references-list">
+                <li>Entman RM. Framing: Towards clarification of a fractured paradigm. J Commun. 1993;43(4):51-58.</li>
+                <li>Goffman E. Stigma: Notes on the Management of Spoiled Identity. Prentice-Hall; 1963.</li>
+                <li>Link BG, Phelan JC. Conceptualizing stigma. Annu Rev Sociol. 2001;27:363-385.</li>
+                <li>Sontag S. Illness as Metaphor. Farrar, Straus and Giroux; 1978.</li>
+                <li>Van Dijk TA. Discourse and Context. Cambridge University Press; 2008.</li>
+                <li>Van Dijk TA. Critical discourse studies: A sociocognitive approach. In: Wodak R, Meyer M, editors. Methods of Critical Discourse Analysis. 2nd ed. Sage; 2009. p. 62-86.</li>
+                <li>Van Dijk TA. Discourse, knowledge and ideology. Rev Investig Polit Sociol. 2011;10(1):15-35.</li>
+            </ul>
+        </section>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-content">
+                <h3>Herney Andres Garcia Perdomo MD MSc EdD PhD FACS</h3>
+                <p>Urología oncológica – Epidemiología clínica</p>
+            </div>
+            <div class="footer-logos">
+                <img src="herney.jpg" alt="Herney Logo" class="footer-logo-img">
+                <img src="herney_web.png" alt="Web Logo" class="footer-logo-img">
+            </div>
+        </div>
+    </div>
+
 </body>
+
 </html>
